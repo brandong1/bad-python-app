@@ -60,6 +60,10 @@ class DbHelper:
                 con.close()
 
     
+    def get_user_count(self):
+        result = self.execute_read('SELECT COUNT(*) FROM users')
+        return result[0][0]
+
     def reset_database(self):
         os.remove(self.DB_FILE_PATH)
         self.initialize()
